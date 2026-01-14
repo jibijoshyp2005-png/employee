@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EmployeeApp</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+/* Header */
+header {
+  background: #ff69b4;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* Top buttons */
+nav button {
+  margin-left: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #ff69b4;
+}
+
+/* Cards layout */
+.container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* Employee card */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Empty profile circle */
+.profile-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  margin: 0 auto 10px;
+}
+
+.card h3 {
+  margin: 10px 0 5px;
+}
+
+.card .post {
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Employee ID */
+.card .emp-id {
+  color: #888;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.card button {
+  padding: 6px 12px;
+  margin: 4px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+}
+
+.update {
+  background: #3498db;
+}
+
+.delete {
+  background: #e74c3c;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>EmployeeApp</h1>
+  <nav>
+    <button onclick="goHome()">Home</button>
+    <button onclick="addEmployee()">Add</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Employee 1 -->
+  <div class="card">
+    <div class="profile-circle"></div>
+    <h3>Margret John</h3>
+    <div class="emp-id">ID: EMP001</div>
+    <div class="post">HR Manager</div>
+    <button class="update" onclick="updateEmployee(this)">Update</button>
+    <button class="delete" onclick="deleteEmployee(this)">Delete</button>
+  </div>
+
+  <!-- Employee 2 -->
+  <div class="card">
+    <div class="profile-circle"></div>
+    <h3>Shankaran T</h3>
+    <div class="emp-id">ID: EMP002</div>
+    <div class="post">UI Designer</div>
+    <button class="update" onclick="updateEmployee(this)">Update</button>
+    <button class="delete" onclick="deleteEmployee(this)">Delete</button>
+  </div>
+
+  <!-- Employee 3 -->
+  <div class="card">
+    <div class="profile-circle"></div>
+    <h3>Ameen M</h3>
+    <div class="emp-id">ID: EMP003</div>
+    <div class="post">Software Engineer</div>
+    <button class="update" onclick="updateEmployee(this)">Update</button>
+    <button class="delete" onclick="deleteEmployee(this)">Delete</button>
+  </div>
+
+</div>
+
+<script>
+function goHome() {
+  alert("You are already on the Home page");
+}
+
+function addEmployee() {
+  alert("Add Employee clicked (frontend only)");
+}
+
+function deleteEmployee(btn) {
+  btn.closest(".card").remove();
+}
+
+function updateEmployee(btn) {
+  const card = btn.closest(".card");
+  const newName = prompt("Enter new employee name:");
+  const newPost = prompt("Enter new post:");
+
+  if (newName) {
+    card.querySelector("h3").innerText = newName;
+  }
+  if (newPost) {
+    card.querySelector(".post").innerText = newPost;
+  }
+}
+</script>
+
+</body>
+</html>
